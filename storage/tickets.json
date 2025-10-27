@@ -1,0 +1,29 @@
+[
+    {
+        "id": "c05f1a80ec89ad9f",
+        "title": "Welcome Ticket",
+        "description": "This is a sample ticket to get you started.",
+        "status": "open",
+        "priority": "medium",
+        "created_at": "2025-10-27T11:05:01+00:00",
+        "updated_at": "2025-10-27T11:05:01+00:00"
+    },
+    {
+        "id": "11dfd0d7855ce39f",
+        "title": "Design polish",
+        "description": "Improve card shadows and responsive grid spacing.",
+        "status": "in_progress",
+        "priority": "low",
+        "created_at": "2025-10-27T11:05:01+00:00",
+        "updated_at": "2025-10-27T11:05:01+00:00"
+    },
+    {
+        "id": "2b14710903043597",
+        "title": "Close demo ticket",
+        "description": "Mark the sample ticket as closed when done.",
+        "status": "closed",
+        "priority": "high",
+        "created_at": "2025-10-27T11:05:01+00:00",
+        "updated_at": "2025-10-27T11:05:01+00:00"
+    }
+]

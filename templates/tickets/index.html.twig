@@ -1,0 +1,41 @@
+{% extends 'layouts/base.html.twig' %}
+{% block title %}Tickets — TicketApp{% endblock %}
+
+{% block content %}
+<section aria-labelledby="tickets-title">
+  <div class="tickets-header">
+    <h1 id="tickets-title">Tickets</h1>
+    <a class="btn btn-primary" href="/tickets/create">New Ticket</a>
+  </div>
+
+  {% if tickets|length == 0 %}
+    <p>No tickets yet. Create your first one.</p>
+  {% else %}
+    <div class="tickets-grid">
+      {% for t in tickets %}
+      <article class="card ticket-card">
+        <header class="ticket-header">
+          <h3 class="ticket-title">{{ t.title }}</h3>
+          <span class="status-tag status-{{ t.status }}">{{ t.status|replace({'_':' '})|capitalize }}</span>
+        </header>
+        {% if t.description %}
+        <p class="ticket-desc">{{ t.description }}</p>
+        {% endif %}
+        <div class="ticket-meta">
+          <span class="prio prio-{{ t.priority }}">Priority: {{ t.priority|capitalize }}</span>
+          <span class="date">Updated: {{ t.updated_at|date('Y-m-d H:i') }}</span>
+        </div>
+        <div class="ticket-actions">
+          <a class="btn btn-secondary" href="/tickets/edit?id={{ t.id }}">Edit</a>
+          <form method="post" action="/tickets/delete" class="inline-form" onsubmit="return confirm('Delete this ticket?');">
+            <input type="hidden" name="id" value="{{ t.id }}" />
+            <input type="hidden" name="confirm" value="1" />
+            <button class="btn btn-danger" type="submit">Delete</button>
+          </form>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

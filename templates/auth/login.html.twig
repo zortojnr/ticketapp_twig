@@ -1,0 +1,24 @@
+{% extends 'layouts/base.html.twig' %}
+{% block title %}Login — TicketApp{% endblock %}
+
+{% block content %}
+<section aria-labelledby="login-title" class="auth-section">
+  <h1 id="login-title">Login</h1>
+  <form method="post" novalidate class="form">
+    <div class="form-field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required value="{{ old.email|default('') }}" />
+      {% if errors.email %}<div class="error">{{ errors.email }}</div>{% endif %}
+    </div>
+    <div class="form-field">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required />
+      {% if errors.password %}<div class="error">{{ errors.password }}</div>{% endif %}
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">Login</button>
+      <a class="btn btn-secondary" href="/auth/signup">Create Account</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

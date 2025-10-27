@@ -1,0 +1,43 @@
+{% extends 'layouts/base.html.twig' %}
+{% block title %}Edit Ticket — TicketApp{% endblock %}
+
+{% block content %}
+<section aria-labelledby="edit-title">
+  <h1 id="edit-title">Edit Ticket</h1>
+  <form method="post" novalidate class="form">
+    <input type="hidden" name="id" value="{{ ticket.id }}" />
+    <div class="form-field">
+      <label for="title">Title</label>
+      <input id="title" name="title" type="text" required value="{{ ticket.title }}" />
+      {% if errors.title %}<div class="error">{{ errors.title }}</div>{% endif %}
+    </div>
+    <div class="form-field">
+      <label for="description">Description <span class="muted">(optional)</span></label>
+      <textarea id="description" name="description" rows="4" maxlength="500">{{ ticket.description }}</textarea>
+      {% if errors.description %}<div class="error">{{ errors.description }}</div>{% endif %}
+    </div>
+    <div class="form-field">
+      <label for="status">Status</label>
+      <select id="status" name="status" required>
+        <option value="open" {{ ticket.status == 'open' ? 'selected' }} >Open</option>
+        <option value="in_progress" {{ ticket.status == 'in_progress' ? 'selected' }} >In Progress</option>
+        <option value="closed" {{ ticket.status == 'closed' ? 'selected' }} >Closed</option>
+      </select>
+      {% if errors.status %}<div class="error">{{ errors.status }}</div>{% endif %}
+    </div>
+    <div class="form-field">
+      <label for="priority">Priority</label>
+      <select id="priority" name="priority">
+        <option value="low" {{ ticket.priority == 'low' ? 'selected' }} >Low</option>
+        <option value="medium" {{ ticket.priority == 'medium' ? 'selected' }} >Medium</option>
+        <option value="high" {{ ticket.priority == 'high' ? 'selected' }} >High</option>
+      </select>
+      {% if errors.priority %}<div class="error">{{ errors.priority }}</div>{% endif %}
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">Save Changes</button>
+      <a class="btn btn-secondary" href="/tickets">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

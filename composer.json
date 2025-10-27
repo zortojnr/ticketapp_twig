@@ -1,0 +1,13 @@
+{
+  "name": "ticketapp/twig",
+  "description": "Ticket Management Web Application using Twig (standalone PHP app)",
+  "type": "project",
+  "require": {
+    "twig/twig": "^3.8"
+  },
+  "autoload": {
+    "psr-4": {
+      "TicketApp\\": "src/"
+    }
+  }
+}

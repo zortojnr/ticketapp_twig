@@ -1,0 +1,22 @@
+# OS and editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# PHP/Composer
+/vendor/
+/composer.phar
+/composer-setup.php
+
+# Build/Cache
+.cache/
+.tmp/
+
+# Node (if added later)
+/node_modules/
+
+# Env/Secrets
+.env
+.env.*

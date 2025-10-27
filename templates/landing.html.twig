@@ -1,0 +1,57 @@
+{% extends 'layouts/base.html.twig' %}
+
+{% block title %}TicketApp — Manage tickets effortlessly{% endblock %}
+
+{% block hero %}
+<section class="hero" aria-label="Hero">
+  <div class="hero-bg">
+    <svg class="hero-wave" viewBox="0 0 1440 320" role="img" aria-label="Decorative wave background">
+      <path fill="#4C6FFF" fill-opacity="0.15" d="M0,160L48,165.3C96,171,192,181,288,186.7C384,192,480,192,576,186.7C672,181,768,171,864,165.3C960,160,1056,160,1152,176C1248,192,1344,224,1392,240L1440,256L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"/>
+    </svg>
+    <div class="decor-circle circle-1" aria-hidden="true"></div>
+    <div class="decor-circle circle-2" aria-hidden="true"></div>
+  </div>
+  <div class="container hero-content">
+    <h1 class="hero-title">TicketApp</h1>
+    <p class="hero-subtitle">Manage tickets with a smooth, responsive experience. Twig-powered.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="/auth/signup">Get Started</a>
+      <a class="btn btn-secondary" href="/auth/login">Login</a>
+    </div>
+    <div class="feature-cards">
+      <div class="card">
+        <h3>Consistent Design</h3>
+        <p>1440px max-width, card-style sections, accessible UI.</p>
+      </div>
+      <div class="card">
+        <h3>Authentication</h3>
+        <p>Login & Signup with validation, flash toasts.</p>
+      </div>
+      <div class="card">
+        <h3>Ticket CRUD</h3>
+        <p>Create, read, edit, and delete tickets with feedback.</p>
+      </div>
+      <div class="decor-circle circle-3" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<section class="container">
+  <div class="cards-grid">
+    <div class="card shadow">
+      <h3>Twig Templates</h3>
+      <p>Templates keep design clean and maintainable.</p>
+    </div>
+    <div class="card shadow">
+      <h3>Responsive Layout</h3>
+      <p>Mobile-first grid with tablet/desktop enhancements.</p>
+    </div>
+    <div class="card shadow">
+      <h3>Accessibility</h3>
+      <p>Semantic HTML, visible focus states, and contrast.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'layouts/base.html.twig' %}
+{% block title %}Dashboard — TicketApp{% endblock %}
+
+{% block content %}
+<section aria-labelledby="dashboard-title">
+  <h1 id="dashboard-title">Dashboard</h1>
+  <div class="stats-grid">
+    <div class="card stat">
+      <div class="stat-value">{{ stats.total }}</div>
+      <div class="stat-label">Total Tickets</div>
+    </div>
+    <div class="card stat stat-open">
+      <div class="stat-value">{{ stats.open }}</div>
+      <div class="stat-label">Open</div>
+    </div>
+    <div class="card stat stat-in_progress">
+      <div class="stat-value">{{ stats.in_progress }}</div>
+      <div class="stat-label">In Progress</div>
+    </div>
+    <div class="card stat stat-closed">
+      <div class="stat-value">{{ stats.closed }}</div>
+      <div class="stat-label">Closed</div>
+    </div>
+  </div>
+  <div class="dash-actions">
+    <a class="btn btn-primary" href="/tickets">Manage Tickets</a>
+    <form action="/logout" method="post" class="inline-form">
+      <button class="btn btn-secondary" type="submit">Logout</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

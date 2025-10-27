@@ -1,0 +1,44 @@
+{% extends 'layouts/base.html.twig' %}
+{% block title %}New Ticket — TicketApp{% endblock %}
+
+{% block content %}
+<section aria-labelledby="create-title">
+  <h1 id="create-title">Create Ticket</h1>
+  <form method="post" novalidate class="form">
+    <div class="form-field">
+      <label for="title">Title</label>
+      <input id="title" name="title" type="text" required value="{{ old.title|default('') }}" />
+      {% if errors.title %}<div class="error">{{ errors.title }}</div>{% endif %}
+    </div>
+    <div class="form-field">
+      <label for="description">Description <span class="muted">(optional)</span></label>
+      <textarea id="description" name="description" rows="4" maxlength="500">{{ old.description|default('') }}</textarea>
+      {% if errors.description %}<div class="error">{{ errors.description }}</div>{% endif %}
+    </div>
+    <div class="form-field">
+      <label for="status">Status</label>
+      <select id="status" name="status" required>
+        {% set s = old.status|default('open') %}
+        <option value="open" {{ s == 'open' ? 'selected' }} >Open</option>
+        <option value="in_progress" {{ s == 'in_progress' ? 'selected' }} >In Progress</option>
+        <option value="closed" {{ s == 'closed' ? 'selected' }} >Closed</option>
+      </select>
+      {% if errors.status %}<div class="error">{{ errors.status }}</div>{% endif %}
+    </div>
+    <div class="form-field">
+      <label for="priority">Priority</label>
+      {% set p = old.priority|default('medium') %}
+      <select id="priority" name="priority">
+        <option value="low" {{ p == 'low' ? 'selected' }} >Low</option>
+        <option value="medium" {{ p == 'medium' ? 'selected' }} >Medium</option>
+        <option value="high" {{ p == 'high' ? 'selected' }} >High</option>
+      </select>
+      {% if errors.priority %}<div class="error">{{ errors.priority }}</div>{% endif %}
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">Create</button>
+      <a class="btn btn-secondary" href="/tickets">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

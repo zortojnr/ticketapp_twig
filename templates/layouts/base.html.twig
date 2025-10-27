@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}TicketApp{% endblock %}</title>
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">TicketApp</a>
+        <nav class="nav" aria-label="Primary">
+          {% if isAuthenticated %}
+            <a href="/dashboard">Dashboard</a>
+            <a href="/tickets">Tickets</a>
+            <form action="/logout" method="post" class="inline-form">
+              <button class="btn btn-secondary" aria-label="Logout">Logout</button>
+            </form>
+          {% else %}
+            <a href="/auth/login">Login</a>
+            <a href="/auth/signup" class="btn btn-primary">Get Started</a>
+          {% endif %}
+        </nav>
+      </div>
+    </header>
+
+    {% block hero %}{% endblock %}
+
+    <main class="container" id="main">
+      {% if flash is defined and flash %}
+        <div id="toast-root" aria-live="polite" aria-atomic="true">
+          {% for f in flash %}
+            <div class="toast {{ 'toast-' ~ f.type }}" role="status">{{ f.message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>&copy; {{ "now"|date("Y") }} TicketApp — Built with Twig</p>
+      </div>
+    </footer>
+
+    <script src="/assets/js/app.js" defer></script>
+  </body>
+</html>
